@@ -1,0 +1,13 @@
+Reflection-site extraction for GDS_Raman_A_Mu (Mu-RA). Python 3 + gdstk, shapely, networkx, scipy, matplotlib.
+Edit the GDS path at the top of graph2.py / events.py / fig_map.py, then run in this order:
+  python3 graph2.py <gds>          # touch + evanescent-coupling graph of layer 2/0 polygons -> graph.pkl
+  python3 comps.py                 # connected circuits, ports, junctions
+  python3 walk.py                  # port-to-junction chains (Raman circuit, PBS bus, ring drop)
+  python3 analyse.py segs_raman.pkl res_raman.pkl ; python3 analyse.py segs_bus.pkl res_bus.pkl ; python3 analyse.py segs_drop.pkl res_drop.pkl
+  python3 profile.py res_raman.pkl prof_raman.pkl   # 0.5 um centreline, width, curvature
+  python3 steps.py                 # abrupt curvature steps (circular-arc joints); Euler bends are rejected
+  python3 others.py                # test structures and rings
+  python3 modes_otdr.py            # TM0 n_eff / n_g with our mode solver (wers_modes.py)
+  python3 events2.py ; python3 export.py ; python3 tests_csv.py
+  python3 fig_map.py ; python3 fig_otdr.py
+render.py <gds> x0 y0 x1 y1 out.png [free]  -> quick layer render of any region.

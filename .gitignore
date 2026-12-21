@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+*.zip
+*.csv
+!cho/cytiva_app/*.csv
+*.png
+*.pkl
+.venv/
+results*/
